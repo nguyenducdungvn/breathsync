@@ -5,7 +5,7 @@
    'y' = y văn xác nhận · 'p' = quan điểm của BS. Phúc · 'd' = đang tranh luận / chưa chứng minh.
    Sửa nội dung: chỉ sửa tệp này (giữ đủ cả vi và en). */
 window.APP = {
-  version: '2.2.0',
+  version: '2.2.1',
   url: 'https://tho.hlvsuckhoe.com/',
   repo: 'https://github.com/nguyenducdungvn/breathsync',
   email: 'nddzungx@gmail.com',

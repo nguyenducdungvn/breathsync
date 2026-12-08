@@ -45,7 +45,7 @@ Không cần build – tải đè tệp lên GitHub là xong. Xem **[docs/HUONG_
 Ứng dụng cung cấp hướng dẫn giáo dục sức khoẻ chung, **không thay thế** tư vấn, chẩn đoán hay điều trị của bác sĩ. Tập thở chỉ hỗ trợ – **không tự ngừng thuốc**. Người bệnh tim mạch, huyết áp, bệnh phổi, thai phụ, người có rối loạn hoảng sợ hãy hỏi bác sĩ và chọn kỹ thuật không nín thở. Nội dung bài giảng tham khảo thuộc về BS. Trần Văn Phúc; bác sĩ không biên soạn, không duyệt ứng dụng.
 
 ## Ủng hộ
-Thấy hữu ích? Mời người phát triển một ly cà phê: VietQR – BIDV · 3210256468 · NGUYEN DUC DUNG · PayPal: ndd.phateco@gmail.com
+Thấy hữu ích? Mời người phát triển một ly cà phê: VietQR – SHB · 0983041223 · NGUYEN DUC DUNG · PayPal: ndd.phateco@gmail.com
 
 ## Phiên bản
 - **2.2.1** (08/12/2026): rà toàn bộ màn hình VI/EN, không còn chỗ lộ mã; kiểm tra cài đặt PWA (Chrome báo đủ điều kiện cài, chạy được khi mất mạng); thêm thẻ `mobile-web-app-capable`; service worker chạy cả trên localhost để thử.

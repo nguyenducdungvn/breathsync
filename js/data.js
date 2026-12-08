@@ -9,7 +9,7 @@ window.APP = {
   url: 'https://tho.hlvsuckhoe.com/',
   repo: 'https://github.com/nguyenducdungvn/breathsync',
   email: 'nddzungx@gmail.com',
-  bank: { name: 'NGUYEN DUC DUNG', bank: 'BIDV', acc: '3210256468' },
+  bank: { name: 'NGUYEN DUC DUNG', bank: 'SHB', acc: '0983041223' },
   paypal: { email: 'ndd.phateco@gmail.com', me: '' }, // me: dán link paypal.me/... nếu có
   site: 'https://hlvsuckhoe.com/',
   apps: [

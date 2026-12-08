@@ -5,9 +5,9 @@
    'y' = y văn xác nhận · 'p' = quan điểm của BS. Phúc · 'd' = đang tranh luận / chưa chứng minh.
    Sửa nội dung: chỉ sửa tệp này (giữ đủ cả vi và en). */
 window.APP = {
-  version: '2.1.1',
+  version: '2.2.0',
   url: 'https://tho.hlvsuckhoe.com/',
-  repo: 'https://github.com/nddzungx/breathsync',
+  repo: 'https://github.com/nguyenducdungvn/breathsync',
   email: 'nddzungx@gmail.com',
   bank: { name: 'NGUYEN DUC DUNG', bank: 'BIDV', acc: '3210256468' },
   paypal: { email: 'ndd.phateco@gmail.com', me: '' }, // me: dán link paypal.me/... nếu có
@@ -52,16 +52,17 @@ window.MODES = [
   {
     id: 'alpha', n: 2, rgb: '16,185,129', accent: '#10b981', soft: '#34d399', binaural: 10,
     name: L('Thở đều 3D', 'Even 3D breathing'),
-    band: L('Alpha · 8–12 Hz', 'Alpha · 8–12 Hz'), ratio: '1 : 1 : 1',
+    band: L('Thư thái · "Alpha"', 'Calm · "alpha"'), ratio: '1 : 1 : 1',
     src: L('Số 117', 'Ep. 117'),
     variants: [
       { id: 'A', label: L('4 – 4 – 4', '4 – 4 – 4'), sub: L('Nhẹ nhàng nhất', 'Gentlest'), phases: [ph('inhale', 4, P.inhale3d, H.in3d), ph('hold', 4, P.hold, H.holdSoft), ph('exhale', 4, P.exhale, H.out3d)] },
-      { id: 'B', label: L('5 – 5 – 5', '5 – 5 – 5'), sub: L('Như BS. Phúc đếm', 'As Dr. Phúc counts'), phases: [ph('inhale', 5, P.inhale3d, H.in3d), ph('hold', 5, P.hold, H.holdSoft), ph('exhale', 5, P.exhale, H.out3d)] }
+      { id: 'B', label: L('5 – 5 – 5', '5 – 5 – 5'), sub: L('Như BS. Phúc đếm', 'As Dr. Phúc counts'), phases: [ph('inhale', 5, P.inhale3d, H.in3d), ph('hold', 5, P.hold, H.holdSoft), ph('exhale', 5, P.exhale, H.out3d)] },
+      { id: 'C', label: L('5 – 0 – 5', '5 – 0 – 5'), sub: L('Không nín', 'No hold'), phases: [ph('inhale', 5, P.inhale3d, H.in3d), ph('exhale', 5, P.exhale, H.out3d)] }
     ],
     how: [
       L('Ngồi thẳng lưng, vai thả lỏng (hoặc nằm). Thở ra hết một lần cho nhẹ.', 'Sit tall with relaxed shoulders (or lie down). Breathe out fully once.'),
       L('Hít vào "3D": phồng bụng trước để cơ hoành hạ xuống, rồi nở ngực ra phía trước và hai bên.', 'Breathe in "3D": let the belly rise first so the diaphragm drops, then widen the chest front and sides.'),
-      L('Nín nhẹ nhàng bằng đúng thời gian hít vào – không gồng, không nghẹn cổ.', 'Hold gently for the same count – no straining, no throat lock.'),
+      L('Nín nhẹ nhàng bằng đúng thời gian hít vào – không gồng, không nghẹn cổ. Thấy khó chịu thì bỏ thì nín (phương án 5 – 0 – 5), như BS. Phúc dặn ở số 117.', 'Hold gently for the same count – no straining, no throat lock. If it feels uncomfortable, skip the hold (option 5 – 0 – 5), as Dr. Phúc advises in ep. 117.'),
       L('Thở ra từ từ cùng số đếm: hóp bụng vào hết, ngực thu lại. Bỏ thì nín thứ tư, hít vào ngay chu kỳ mới.', 'Exhale slowly for the same count: belly in, chest softens. Skip the 4th pause and start the next cycle.'),
       L('Đếm nhanh hay chậm tuỳ hơi dài ngắn – quan trọng là ba thì bằng nhau.', 'Count faster or slower to suit your breath – what matters is three equal parts.')
     ],
@@ -78,8 +79,8 @@ window.MODES = [
   },
   {
     id: 'theta', n: 3, rgb: '139,92,246', accent: '#8b5cf6', soft: '#a78bfa', binaural: 6,
-    name: L('Thở Theta 1-1-2 · 1-4-2', 'Theta breathing 1-1-2 · 1-4-2'),
-    band: L('Theta · 4–8 Hz', 'Theta · 4–8 Hz'), ratio: '1 : 1 : 2',
+    name: L('Thở ra dài 1-1-2 · 1-4-2', 'Long exhale 1-1-2 · 1-4-2'),
+    band: L('Lắng sâu · "Theta"', 'Settling · "theta"'), ratio: '1 : 1 : 2',
     src: L('Số 120', 'Ep. 120'),
     variants: [
       { id: 'A', label: L('4 – 4 – 8', '4 – 4 – 8'), sub: L('1-1-2 · phanh hiệu nghiệm', '1-1-2 · effective brake'), phases: [ph('inhale', 4, P.inhale3d, H.in3d), ph('hold', 4, P.hold, H.holdSoft), ph('exhale', 8, P.exhaleSlow, H.out3d)] },
@@ -96,28 +97,29 @@ window.MODES = [
     ev: [
       [L('Thì thở ra kéo dài gắn với tăng hoạt động phó giao cảm: tim đập chậm lại khi thở ra (loạn nhịp xoang hô hấp).', 'Longer exhales go with more parasympathetic activity: the heart slows as you breathe out (respiratory sinus arrhythmia).'), 'y'],
       [L('Tập thở cơ hoành đều đặn giảm triệu chứng trào ngược trong một số thử nghiệm nhỏ – là biện pháp hỗ trợ, không thay thuốc.', 'Regular diaphragmatic breathing training reduced reflux symptoms in some small trials – a complement, not a replacement for medicine.'), 'y'],
-      [L('"Đưa não vào sóng Theta", rèn nhân xanh chịu đựng CO₂ là cách giải thích của BS. Phúc.', '"Moving the brain into theta" and training CO₂ tolerance is Dr. Phúc\'s explanation.'), 'p'],
+      [L('BS. Phúc xếp 1-1-1 là thư thái, 1-1-2 để vào thiền, 1-4-2 là mức "siêu việt" chỉ tập khi đã vững. "Đưa não vào sóng Theta", rèn nhân xanh chịu đựng CO₂ là cách giải thích riêng của bác sĩ.', 'Dr. Phúc ranks 1-1-1 as calm, 1-1-2 for entering meditation and 1-4-2 as an advanced level only once you are steady. "Moving the brain into theta" and training CO₂ tolerance is his own explanation.'), 'p'],
       [L('Chuỗi "CO₂ → nhân xanh → phó giao cảm" không khớp với y văn hiện hành; nhịp thở được tạo chủ yếu ở hành não.', 'The chain "CO₂ → locus coeruleus → parasympathetic" does not match current physiology; breathing rhythm arises mainly in the medulla.'), 'd']
     ],
     tags: [L('Thở ra dài', 'Long exhale'), L('Thả lỏng sâu', 'Deep calm'), L('Khí công · Yoga', 'Qigong · Yoga')],
     source: L('BS. Trần Văn Phúc – số 120 "Hơi thở của Ý thức – sóng não Theta trong khí công và yoga" (27/06/2026); ứng dụng cho trào ngược ở số 134.', 'Dr. Trần Văn Phúc – episode 120 on theta waves, qigong and yoga (27 Jun 2026, Vietnamese); applied to reflux in episode 134.'), link: YT.e120,
-    caution: L('Phương án B nín 16 nhịp: không dành cho người bệnh tim mạch, tăng huyết áp chưa kiểm soát, bệnh phổi, thai phụ, người hay hoảng sợ.', 'Option B holds for 16 counts: not for heart disease, uncontrolled high blood pressure, lung disease, pregnancy or panic disorder.')
+    caution: L('Phương án B nín 16 nhịp: không dành cho người bệnh tim mạch, tăng huyết áp chưa kiểm soát, bệnh phổi, thai phụ, động kinh, người hay hoảng sợ (số 120).', 'Option B holds for 16 counts: not for heart disease, uncontrolled high blood pressure, lung disease, pregnancy, epilepsy or panic disorder (ep. 120).')
   },
   {
     id: 'delta', n: 4, rgb: '59,130,246', accent: '#3b82f6', soft: '#60a5fa', binaural: 3,
     name: L('Thở 4-7-8 trước khi ngủ', '4-7-8 breathing for sleep'),
-    band: L('Delta · 0,5–4 Hz', 'Delta · 0.5–4 Hz'), ratio: '4 : 7 : 8',
+    band: L('Trước ngủ · "Delta"', 'Bedtime · "delta"'), ratio: '4 : 7 : 8',
     src: L('Số 121', 'Ep. 121'),
     variants: [
       { id: 'A', label: L('4 – 7 – 8', '4 – 7 – 8'), sub: L('Chuẩn', 'Classic'), phases: [ph('inhale', 4, P.inhale, H.nose), ph('hold', 7, P.hold, H.holdSoft), ph('exhale', 8, P.exhaleSlow, H.teeth)] },
-      { id: 'B', label: L('4 – 4 – 8', '4 – 4 – 8'), sub: L('Khi nín 7 còn khó', 'If 7 feels long'), phases: [ph('inhale', 4, P.inhale, H.nose), ph('hold', 4, P.hold, H.holdSoft), ph('exhale', 8, P.exhaleSlow, H.teeth)] }
+      { id: 'B', label: L('4 – 4 – 8', '4 – 4 – 8'), sub: L('Khi nín 7 còn khó', 'If 7 feels long'), phases: [ph('inhale', 4, P.inhale, H.nose), ph('hold', 4, P.hold, H.holdSoft), ph('exhale', 8, P.exhaleSlow, H.teeth)] },
+      { id: 'C', label: L('4 – 0 – 8', '4 – 0 – 8'), sub: L('Không nín', 'No hold'), phases: [ph('inhale', 4, P.inhale, H.nose), ph('exhale', 8, P.exhaleSlow, H.teeth)] }
     ],
     how: [
       L('Ngồi lưng thẳng hoặc nằm ngửa trên giường. Thở ra hết một lần qua miệng.', 'Sit upright or lie on your back in bed. Breathe out fully through the mouth once.'),
       L('Hít vào bằng mũi đếm 4 – bụng phồng trước rồi đến ngực, không cố hít thật căng.', 'Breathe in through the nose for 4 – belly then chest, without forcing.'),
       L('Nín nhẹ nhàng đếm 7.', 'Hold softly for 7.'),
       L('Thở ra chậm đếm 8: hé miệng, chu môi nhẹ, hai hàm răng khép để hơi đi đều qua kẽ răng (hoặc thở bằng mũi nếu giữ đều được).', 'Exhale slowly for 8: lips slightly parted, teeth together so the air flows evenly between them (or through the nose if you can keep it even).'),
-      L('Người mới: 4 chu kỳ mỗi lần, 2 lần/ngày; sau khoảng 1 tháng mới tăng dần (tối đa khoảng 8 chu kỳ). Chọn thời lượng 1 phút ≈ 3 chu kỳ.', 'Beginners: 4 cycles per session, twice a day; increase slowly after about a month (up to ~8 cycles). The 1-minute setting ≈ 3 cycles.')
+      L('Người mới: 4 chu kỳ mỗi lần, 2 lần/ngày; sau khoảng 1 tháng mới tăng dần (tối đa khoảng 8 chu kỳ). Mẹo: chọn "4 vòng" ở mục Thời lượng.', 'Beginners: 4 cycles per session, twice a day; increase slowly after about a month (up to ~8 cycles). Tip: choose "4 rounds" in Duration.')
     ],
     when: L('Trước khi ngủ, khi trằn trọc giữa đêm – đếm nhịp thở thay vì đếm cừu, đừng ra lệnh cho mình "phải ngủ".', 'At bedtime or when you wake at night – count breaths instead of sheep, and don\'t order yourself to sleep.'),
     ev: [
@@ -127,7 +129,7 @@ window.MODES = [
     ],
     tags: [L('Giấc ngủ', 'Sleep'), L('Thở ra dài', 'Long exhale'), L('Thiền tập trung', 'Focused meditation')],
     source: L('BS. Trần Văn Phúc – số 121 "Kỹ thuật thở 4-7-8, sóng não Delta và thiền định" (04/07/2026); số 135 nhắc lộ trình nâng dần 1:2 → ba thì → 4-7-8.', 'Dr. Trần Văn Phúc – episode 121 on 4-7-8 breathing, delta waves and meditation (4 Jul 2026, Vietnamese).'), link: YT.e121,
-    caution: L('Choáng nhẹ những lần đầu khá thường gặp – bắt đầu ít chu kỳ. Mất ngủ trên 3 tháng, ngáy to, ngừng thở khi ngủ: hãy đi khám.', 'Light-headedness is common at first – start with few cycles. Insomnia over 3 months, loud snoring or pauses in breathing at night: see a doctor.')
+    caution: L('Choáng nhẹ những lần đầu khá thường gặp – bắt đầu ít chu kỳ. Mang thai, bệnh tim phổi, hay hoảng sợ: chọn 4 – 0 – 8 (không nín). Mất ngủ trên 3 tháng, ngáy to, ngừng thở khi ngủ: hãy đi khám.', 'Light-headedness is common at first – start with few cycles. Pregnant, heart or lung condition, prone to panic: choose 4 – 0 – 8 (no hold). Insomnia over 3 months, loud snoring or pauses in breathing at night: see a doctor.')
   },
   {
     id: 'hum', n: 5, rgb: '245,158,11', accent: '#f59e0b', soft: '#fbbf24', binaural: 8,
@@ -156,7 +158,7 @@ window.MODES = [
     id: 'belly', n: 1, rgb: '13,148,136', accent: '#0d9488', soft: '#2dd4bf', binaural: 6,
     name: L('Thở bụng cơ hoành', 'Diaphragmatic breathing'),
     band: L('Nền tảng · thở đúng', 'Foundation · breathe right'), ratio: '4 : 2 : 6',
-    src: L('Số 011 · 068', 'Ep. 011 · 068'),
+    src: L('Số 117 · 068', 'Ep. 117 · 068'),
     variants: [
       { id: 'A', label: L('4 – 2 – 6', '4 – 2 – 6'), sub: L('Nín ngắn', 'Short hold'), phases: [ph('inhale', 4, P.inBelly, H.hand), ph('hold', 2, P.hold, H.holdSoft), ph('exhale', 6, P.outBelly, H.handDown)] },
       { id: 'B', label: L('4 – 0 – 6', '4 – 0 – 6'), sub: L('Không nín – an toàn nhất', 'No hold – safest'), phases: [ph('inhale', 4, P.inBelly, H.hand), ph('exhale', 6, P.outBelly, H.handDown)] },
@@ -172,7 +174,7 @@ window.MODES = [
     when: L('Bước đầu tiên trước mọi bài thở khác; khi hồi hộp, sau gắng sức, trước khi ngủ. Ở số 135, thở chúm môi kết hợp thở cơ hoành nhịp 1:2 được gợi ý cho người tổn thương phế quản, sau đó nâng dần lên thở ba thì và 4-7-8.',
             'The first step before any other exercise; when nervous, after exertion, before sleep. In episode 135 pursed-lip diaphragmatic breathing at 1:2 is suggested for damaged airways, then gradually progressing to three-phase and 4-7-8 breathing.'),
     ev: [
-      [L('Cơ hoành là cơ hô hấp chính; thở cơ hoành chậm giúp giảm nhịp thở và cảm giác căng thẳng; thì thở ra dài hơn hít vào dễ chịu và an toàn với đa số người.', 'The diaphragm is the main breathing muscle; slow diaphragmatic breathing lowers breathing rate and perceived stress; an exhale longer than the inhale is comfortable and safe for most people.'), 'y'],
+      [L('Số 117: cơ hoành là "pít-tông" chính của phổi; thở nhanh, nông thì phần lớn khí nằm lại ở "khoảng chết" (mũi, họng, khí quản) – cùng 6 lít khí mỗi phút, thở 10 lần/phút đưa xuống phế nang nhiều hơn hẳn thở 30 lần. Thở cơ hoành chậm giúp giảm nhịp thở và cảm giác căng thẳng; thì thở ra dài hơn hít vào dễ chịu và an toàn với đa số người.', 'Ep. 117: the diaphragm is the lungs\' main "piston"; fast, shallow breaths mostly stay in the "dead space" (nose, throat, windpipe) – with the same 6 litres a minute, 10 breaths reach the air sacs far better than 30. Slow diaphragmatic breathing lowers breathing rate and perceived stress; an exhale longer than the inhale is comfortable and safe for most people.'), 'y'],
       [L('Thở chúm môi giúp người bệnh phổi tắc nghẽn mạn (COPD) bớt khó thở và được khuyến cáo trong phục hồi chức năng hô hấp.', 'Pursed-lip breathing eases breathlessness in COPD and is recommended in pulmonary rehabilitation.'), 'y'],
       [L('Mỡ thừa khi được đốt cháy phần lớn rời cơ thể dưới dạng CO₂ qua hơi thở (số 068) – đúng; nhưng thở sâu hơn không tự làm đốt nhiều mỡ hơn, cần vận động và ăn uống hợp lý.', 'Most burned body fat leaves as CO₂ through the breath (ep. 068) – true; but breathing harder does not burn more fat by itself – you still need exercise and diet.'), 'd'],
       [L('"Khoảng 70% phụ nữ thở sai" là ước lượng từ quan sát của BS. Phúc, chưa có số liệu nghiên cứu.', '"About 70% of women breathe wrongly" is Dr. Phúc\'s observational estimate, without study data.'), 'p'],
@@ -192,7 +194,7 @@ window.BRAKE = {
            'Dr. Phúc likens a stressed brain to a car rolling downhill: don\'t brake by forcing yourself to "think of nothing" – step down gradually with your breath.'),
   head: [L('Nấc', 'Level'), L('Nhịp', 'Pace'), L('Dùng khi', 'When')],
   rows: [
-    [L('Nền: thở bụng (số 011)', 'Base: belly (ep. 011)'), '4-0-6', L('Học thở đúng trước tiên', 'Learn to breathe right first')],
+    [L('Nền: thở bụng (số 117)', 'Base: belly (ep. 117)'), '4-0-6', L('Học thở đúng trước tiên', 'Learn to breathe right first')],
     [L('1-1-1 (số 117)', '1-1-1 (ep. 117)'), '4-4-4', L('Căng thẳng ban ngày, trước khi học, làm bài', 'Daytime stress, before study or exams')],
     [L('1-1-2 (số 120)', '1-1-2 (ep. 120)'), '4-4-8', L('Bực bội, cãi vã', 'Irritation, arguments')],
     [L('1-4-2 (số 120)', '1-4-2 (ep. 120)'), '4-16-8', L('Thư giãn sâu – người đã quen', 'Deep relaxation – experienced')],
@@ -226,8 +228,8 @@ window.SAFETY = [
 window.ABOUT = {
   tagline: L('Hơi thở ý thức · HLV Sức Khoẻ', 'Conscious breathing · HLV Sức Khỏe'),
   appTitle: L('Về ứng dụng', 'About the app'),
-  app: L('BreathSync dẫn bạn thở chậm có kiểm soát bằng vòng tròn co giãn, âm thanh thiền và rung theo từng nhịp. Các kỹ thuật được tổng hợp từ chuỗi bài giảng về hơi thở của BS. Trần Văn Phúc (số 117, 120, 121) và đối chiếu với y văn phổ biến. Miễn phí, không quảng cáo, không thu thập dữ liệu; cài lên điện thoại và dùng được khi không có mạng.',
-         'BreathSync guides slow, controlled breathing with an expanding circle, calming sound and haptics for every phase. The techniques are drawn from Dr. Trần Văn Phúc\'s lecture series on breathing (episodes 117, 120, 121) and checked against mainstream medical literature. Free, no ads, no data collection; install it on your phone and use it offline.'),
+  app: L('BreathSync dẫn bạn thở chậm có kiểm soát bằng vòng tròn co giãn, âm thanh thiền và rung theo từng nhịp. Các kỹ thuật được tổng hợp từ chuỗi bài giảng về hơi thở của BS. Trần Văn Phúc (số 117, 120, 121) và đối chiếu với y văn phổ biến. Miễn phí, không quảng cáo, không tài khoản; lịch sử tập chỉ lưu trên máy bạn (trang chỉ đếm lượt xem ẩn danh, không cookie); cài lên điện thoại và dùng được khi không có mạng.',
+         'BreathSync guides slow, controlled breathing with an expanding circle, calming sound and haptics for every phase. The techniques are drawn from Dr. Trần Văn Phúc\'s lecture series on breathing (episodes 117, 120, 121) and checked against mainstream medical literature. Free, no ads, no account; your practice history stays on your device (the site only counts anonymous, cookie-free page views); install it on your phone and use it offline.'),
   devTitle: L('Người phát triển', 'The developer'),
   dev: L('Xin chào, mình là <b>Nguyễn Đức Dũng</b>. Mình yêu khoa học, thích du lịch, gần gũi thiên nhiên và mê âm nhạc. Mình dành nhiều thời gian tìm hiểu về sức khoẻ cùng nhiều lĩnh vực khác, rồi ghi chép, làm ứng dụng và viết bài hát để chia sẻ lại với mọi người trên <a href="https://hlvsuckhoe.com/" target="_blank" rel="noopener">hlvsuckhoe.com</a>.',
          'Hi, I\'m <b>Nguyễn Đức Dũng</b>. I love science, travel, nature and music. I spend a lot of time learning about health and many other fields, then write notes, build apps and compose songs to share with everyone at <a href="https://hlvsuckhoe.com/" target="_blank" rel="noopener">hlvsuckhoe.com</a>.'),
@@ -266,7 +268,7 @@ window.CONSENT = {
   title: L('Trước khi bắt đầu', 'Before you begin'),
   points: [
     L('BreathSync là công cụ <b>giáo dục sức khoẻ</b>, không thay thế bác sĩ. Tập thở chỉ hỗ trợ – <b>không tự ngừng thuốc</b>.', 'BreathSync is a <b>health-education</b> tool, not a doctor. Breathing only complements care – <b>never stop medication</b> on your own.'),
-    L('Có bệnh tim, huyết áp, phổi, đang mang thai hay hay hoảng sợ? Chọn kỹ thuật <b>không nín thở</b> và hỏi bác sĩ.', 'Heart, blood-pressure or lung disease, pregnancy or panic attacks? Choose a <b>no-hold</b> technique and ask your doctor.'),
+    L('Có bệnh tim, huyết áp, phổi, đang mang thai hoặc hay hoảng sợ? Chọn kỹ thuật <b>không nín thở</b> và hỏi bác sĩ.', 'Heart, blood-pressure or lung disease, pregnancy or panic attacks? Choose a <b>no-hold</b> technique and ask your doctor.'),
     L('<b>Dừng ngay</b> nếu chóng mặt, tê tay, tức ngực. Không tập khi lái xe hay ở dưới nước.', '<b>Stop</b> if dizzy, tingling or chest-tight. Never practise while driving or in water.')
   ],
   agree: L('Tôi đã đọc và đồng ý với thông tin miễn trừ trách nhiệm', 'I have read and agree to the disclaimer'),
@@ -292,7 +294,7 @@ window.GUIDE = {
     ], note: L('BreathSync không chữa bệnh và không thay thuốc. Hiệu quả khác nhau ở mỗi người.', 'BreathSync does not cure disease or replace medicine. Results vary between people.') },
     { h: L('▶️ Dùng nhanh trong 4 bước', '▶️ Quick start in 4 steps'), steps: [
       L('<b>Chọn kỹ thuật</b> ở dải thẻ "Chọn kỹ thuật thở" (vuốt ngang để xem hết). Mới dùng lần đầu: chọn <b>01 · Thở bụng cơ hoành</b>.', '<b>Pick a technique</b> in the "Choose a technique" strip (swipe sideways). First time? Choose <b>01 · Diaphragmatic breathing</b>.'),
-      L('<b>Chọn phương án nhịp</b> (ô bên dưới thẻ) và <b>thời lượng</b>: 1, 3, 5, 10, 15 phút hoặc ∞ (không giới hạn). Người mới nên bắt đầu 3 phút.', '<b>Pick a pace option</b> (boxes under the cards) and a <b>duration</b>: 1, 3, 5, 10, 15 minutes or ∞. Beginners: start with 3 minutes.'),
+      L('<b>Chọn phương án nhịp</b> (ô bên dưới thẻ) và <b>thời lượng</b>: 1, 3, 5, 10, 15 phút, ∞ (không giới hạn) hoặc <b>4 vòng</b> (4 chu kỳ – như BS. Phúc gợi ý cho 4-7-8 trước khi ngủ). Người mới nên bắt đầu 3 phút.', '<b>Pick a pace option</b> (boxes under the cards) and a <b>duration</b>: 1, 3, 5, 10, 15 minutes, ∞ or <b>4 rounds</b> (4 cycles – as Dr. Phúc suggests for 4-7-8 at bedtime). Beginners: start with 3 minutes.'),
       L('Bấm nút xanh <b>Bắt đầu</b> ở đáy màn hình (hoặc chạm vào vòng tròn). Ngồi thẳng hoặc nằm, vai thả lỏng.', 'Tap the green <b>Start</b> button at the bottom (or tap the circle). Sit tall or lie down, shoulders relaxed.'),
       L('<b>Làm theo vòng tròn</b>: to ra → hít vào; đứng yên → nín nhẹ; nhỏ lại → thở ra. Con số lớn ở giữa là số giây còn lại của thì hiện tại. Hết giờ, ứng dụng tự dừng sau khi bạn thở ra trọn chu kỳ và rung chuông ba tiếng.', '<b>Follow the circle</b>: growing → breathe in; still → hold gently; shrinking → breathe out. The big number shows seconds left in the current phase. When time is up the app finishes the cycle and rings three bells.')
     ]},
@@ -312,7 +314,7 @@ window.GUIDE = {
     { h: L('🤔 Nên chọn kỹ thuật nào?', '🤔 Which technique?'), table: [
       [L('Mới bắt đầu, muốn học thở đúng', 'New to this, learning to breathe right'), L('01 Thở bụng 4-2-6', '01 Belly 4-2-6')],
       [L('Căng thẳng ban ngày, trước khi học, phát biểu', 'Daytime stress, before study or a talk'), L('02 Thở đều 3D 4-4-4', '02 Even 3D 4-4-4')],
-      [L('Bực bội, sau cãi vã, trào ngược', 'Irritation, after an argument, reflux'), L('03 Theta 4-4-8', '03 Theta 4-4-8')],
+      [L('Bực bội, sau cãi vã, trào ngược', 'Irritation, after an argument, reflux'), L('03 Thở ra dài 4-4-8', '03 Long exhale 4-4-8')],
       [L('Trước khi ngủ, trằn trọc giữa đêm', 'Bedtime, waking at night'), L('04 Thở 4-7-8', '04 4-7-8')],
       [L('Mang thai, bệnh tim, người lớn tuổi', 'Pregnancy, heart disease, older adults'), L('01 Thở bụng 4-0-6 (không nín)', '01 Belly 4-0-6 (no hold)')],
       [L('Phế quản yếu, hay hụt hơi', 'Weak airways, breathlessness'), L('01 Thở chúm môi 3-0-6', '01 Pursed lips 3-0-6')],
@@ -335,7 +337,7 @@ window.GUIDE = {
       [L('Nín 7 hay 16 giây không nổi?', 'Can\'t hold for 7 or 16 seconds?'), L('Đếm nhanh hơn – quan trọng là tỉ lệ, không phải số giây. Hoặc chọn phương án 4-4-8.', 'Count faster – the ratio matters, not the seconds. Or choose the 4-4-8 option.')],
       [L('Không nghe thấy âm thanh?', 'No sound?'), L('Kiểm tra nút 🔊, âm lượng máy; iPhone cần gạt công tắc im lặng sang bật tiếng. Bấm "Nghe thử" trong mục Âm thanh.', 'Check the 🔊 button and device volume; on iPhone turn off the silent switch. Use "Test sound" in the Sound section.')],
       [L('Không có giọng đọc tiếng Việt?', 'No voice?'), L('Máy chưa cài giọng tiếng Việt (Android: Cài đặt → Chuyển văn bản thành giọng nói; iPhone: Trợ năng → Nội dung được đọc). Chuông vẫn hoạt động.', 'Your device lacks that voice (Android: Settings → Text-to-speech; iPhone: Accessibility → Spoken Content). Bowl cues still work.')],
-      [L('Dữ liệu của tôi lưu ở đâu?', 'Where is my data?'), L('Chỉ trên máy của bạn (lịch sử tập, cài đặt). Không có tài khoản, không gửi đi đâu. Xoá dữ liệu trình duyệt sẽ mất lịch sử.', 'Only on your device (history, settings). No account, nothing is sent anywhere. Clearing browser data erases history.')],
+      [L('Dữ liệu của tôi lưu ở đâu?', 'Where is my data?'), L('Chỉ trên máy của bạn (lịch sử tập, cài đặt). Không có tài khoản, lịch sử không gửi đi đâu; trang chỉ đếm lượt xem ẩn danh (Cloudflare, không cookie). Xoá dữ liệu trình duyệt sẽ mất lịch sử.', 'Only on your device (history, settings). No account, your history is never sent anywhere; the site only counts anonymous page views (Cloudflare, no cookies). Clearing browser data erases history.')],
       [L('Tập bao lâu thì thấy hiệu quả?', 'How soon will I notice a difference?'), L('Cảm giác dịu xuống có thể đến ngay trong buổi tập. Với giấc ngủ và huyết áp, hãy tập đều 4–12 tuần và theo dõi; không cải thiện thì đi khám.', 'Feeling calmer can come within one session. For sleep and blood pressure, practise regularly for 4–12 weeks and track it; see a doctor if nothing improves.')]
     ]}
   ]

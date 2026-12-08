@@ -4,7 +4,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const KEY = 'breathsync:v2', SESS = 'breathsync:sessions';
-  const DURS = [1, 3, 5, 10, 15, Infinity];
+  const DURS = [1, 3, 5, 10, 15, Infinity, 'c4']; // 'c4' = 4 vòng (4 chu kỳ, số 121)
 
   /* ================= cài đặt ================= */
   function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
@@ -20,12 +20,18 @@
   if (!MODES.find(m => m.id === S.mode)) S.mode = 'belly';
   const qs = new URLSearchParams(location.search);
   if (qs.get('lang') === 'en' || qs.get('lang') === 'vi') S.lang = qs.get('lang');
+  // liên kết thẳng tới một kỹ thuật: ?kt=delta&v=B (dùng cho nút từ trang khác)
+  const qMode = qs.get('kt') || qs.get('mode');
+  if (qMode && MODES.find(m => m.id === qMode)) {
+    S.mode = qMode; const qv = (qs.get('v') || '').toUpperCase();
+    if (MODES.find(m => m.id === qMode).variants.some(v => v.id === qv)) S.variant[qMode] = qv;
+  }
   if (!S.lang) S.lang = (navigator.language || 'vi').toLowerCase().startsWith('vi') ? 'vi' : 'en';
   const persist = () => save(KEY, S);
 
   const tr = (o) => (o && typeof o === 'object') ? (o[S.lang] || o.vi) : o;
   function t(k, vars) { let s = (I18N[S.lang] && I18N[S.lang][k]) || I18N.vi[k] || k; if (vars) for (const v in vars) s = s.split('{' + v + '}').join(vars[v]); return s; }
-  const durMin = () => S.dur === 'inf' ? Infinity : +S.dur;
+  const durMin = () => S.dur === 'inf' ? Infinity : S.dur === 'c4' ? 4 * phases().reduce((x, p) => x + p.dur, 0) / 60 : +S.dur;
 
   /* ================= kỹ thuật & nhịp ================= */
   const mode = () => MODES.find(m => m.id === S.mode);
@@ -97,7 +103,7 @@
     $('evText').innerHTML = m.ev.map(([x, lv]) => `<p>${esc(tr(x))} <span class="lv ${lv}">${lvName[lv]}</span></p>`).join('');
     $('tagRow').innerHTML = m.tags.map(x => `<span class="tag">${esc(tr(x))}</span>`).join('');
     $('srcText').innerHTML = `${t('source')}: ${esc(tr(m.source))}` + (m.link ? ` <a href="${m.link}" target="_blank" rel="noopener">YouTube ↗</a>` : '');
-    renderRatio(); renderTimingPreview(); readyReadout();
+    renderRatio(); renderTimingPreview(); readyReadout(); updateTotal();
   }
   function renderRatio() {
     const ps = phases();
@@ -108,9 +114,11 @@
     el.dur.innerHTML = '';
     DURS.forEach(d => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
-      const val = isFinite(d) ? d : 'inf'; b.textContent = isFinite(d) ? d + "'" : '∞';
+      const val = d === 'c4' ? 'c4' : isFinite(d) ? d : 'inf';
+      b.textContent = d === 'c4' ? t('rounds4') : isFinite(d) ? d + "'" : '∞';
+      if (d === 'c4') b.classList.add('wide');
       b.setAttribute('aria-pressed', String(String(S.dur) === String(val)));
-      b.setAttribute('aria-label', isFinite(d) ? d + ' ' + t('min') : '∞');
+      b.setAttribute('aria-label', d === 'c4' ? t('rounds4_aria') : isFinite(d) ? d + ' ' + t('min') : '∞');
       b.addEventListener('click', () => { S.dur = val; persist(); renderDur(); updateTotal(); });
       el.dur.appendChild(b);
     });
@@ -187,8 +195,9 @@
   }
 
   /* ================= phiên thở ================= */
+  let pendingStart = false;
   function start() {
-    if (!S.agreed) { openConsent(); return; }
+    if (!S.agreed) { pendingStart = true; openConsent(); return; }
     if (S.sound) { Sound.init(); Sound.set('binHz', mode().binaural); Sound.startAmbient(); }
     Object.assign(R, { running: true, paused: false, idx: 0, cycles: 0, lastSec: -1, lastKey: null, lastIdx: -1 });
     R.sessStart = R.phaseStart = performance.now();
@@ -220,6 +229,7 @@
     if (S.sound && S.voice) Sound.say(S.lang === 'vi' ? 'Hoàn thành. Thở tự nhiên nhé.' : 'Well done. Breathe naturally.', S.lang);
     $('swBtn').disabled = false; $('inhaleInput').disabled = false;
     setGo(); wake(false);
+    el.cyc.textContent = R.cycles;
     el.phase.textContent = t('done'); el.count.textContent = '✓'; el.hint.textContent = ''; scaleRing(.62); arc(1); hiSeg(-1); el.fill.style.width = '100%';
     el.tap.textContent = t('tap_hint');
     setTimeout(() => { if (!R.running) { el.fill.style.width = '0%'; arc(0); } }, 2500);
@@ -381,9 +391,9 @@
       <button class="btn solid block" type="button" id="agreeGo" style="height:50px">${esc(tr(C.go))}</button>
       <div class="row" style="justify-content:center;gap:18px"><button class="linkish" type="button" id="agreeGuide">${esc(t('guide_open'))}</button><button class="linkish" type="button" id="agreeMore">${esc(tr(C.more))}</button></div>`;
     $('consentSheet').hidden = false; document.body.style.overflow = 'hidden';
-    $('agreeGo').onclick = () => { if (!$('agreeChk').checked) { toast(tr(C.need)); return; } S.agreed = true; persist(); closeSheet('consentSheet'); };
-    $('agreeMore').onclick = () => { closeSheet('consentSheet'); openAbout('disclaimer'); };
-    $('agreeGuide').onclick = () => { closeSheet('consentSheet'); openGuide(); };
+    $('agreeGo').onclick = () => { if (!$('agreeChk').checked) { toast(tr(C.need)); return; } S.agreed = true; persist(); closeSheet('consentSheet'); if (pendingStart) { pendingStart = false; start(); } };
+    $('agreeMore').onclick = () => { pendingStart = false; closeSheet('consentSheet'); openAbout('disclaimer'); };
+    $('agreeGuide').onclick = () => { pendingStart = false; closeSheet('consentSheet'); openGuide(); };
   }
 
   /* ================= gắn sự kiện ================= */

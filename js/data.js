@@ -22,7 +22,9 @@ window.APP = {
 const YT = {
     e117: 'https://www.youtube.com/watch?v=uNoLFRZbfkw',
   e120: 'https://www.youtube.com/watch?v=n35R35yICD8',
-  e121: 'https://www.youtube.com/watch?v=hkP4Heyobuc'
+  e121: 'https://www.youtube.com/watch?v=hkP4Heyobuc',
+  e011: 'https://www.youtube.com/watch?v=8ES-drr78MY&t=4586s', // số 011, mốc 1:16:26 – thở bụng
+  e135: 'https://www.youtube.com/watch?v=V-Qfwjo28Zg&t=10442s' // số 135, mốc 2:54:02 – hồ sơ COPD, thở chúm môi
 };
 
 const L = (vi, en) => ({ vi, en });
@@ -128,7 +130,7 @@ window.MODES = [
       [L('Tạo được sóng Delta khi đang thức hay tăng hormone tăng trưởng nhờ 4-7-8 là chưa được chứng minh. Giấc ngủ sâu mới là lúc tiết GH nhiều nhất.', 'Producing delta waves while awake, or boosting growth hormone with 4-7-8, is unproven. Deep sleep itself is when GH peaks.'), 'd']
     ],
     tags: [L('Giấc ngủ', 'Sleep'), L('Thở ra dài', 'Long exhale'), L('Thiền tập trung', 'Focused meditation')],
-    source: L('BS. Trần Văn Phúc – số 121 "Kỹ thuật thở 4-7-8, sóng não Delta và thiền định" (04/07/2026); số 135 nhắc lộ trình nâng dần 1:2 → ba thì → 4-7-8.', 'Dr. Trần Văn Phúc – episode 121 on 4-7-8 breathing, delta waves and meditation (4 Jul 2026, Vietnamese).'), link: YT.e121,
+    source: L('BS. Trần Văn Phúc – số 121 "Kỹ thuật thở 4-7-8, sóng não Delta và thiền định" (04/07/2026); số 135 (mốc 2:54:02) gợi ý 4-7-8 cho đêm khó ngủ ở người bệnh phổi tắc nghẽn mạn, cùng với thở chúm môi 1:2.', 'Dr. Trần Văn Phúc – episode 121 on 4-7-8 breathing, delta waves and meditation (4 Jul 2026, Vietnamese).'), link: YT.e121,
     caution: L('Choáng nhẹ những lần đầu khá thường gặp – bắt đầu ít chu kỳ. Mang thai, bệnh tim phổi, hay hoảng sợ: chọn 4 – 0 – 8 (không nín). Mất ngủ trên 3 tháng, ngáy to, ngừng thở khi ngủ: hãy đi khám.', 'Light-headedness is common at first – start with few cycles. Pregnant, heart or lung condition, prone to panic: choose 4 – 0 – 8 (no hold). Insomnia over 3 months, loud snoring or pauses in breathing at night: see a doctor.')
   },
   {
@@ -158,7 +160,7 @@ window.MODES = [
     id: 'belly', n: 1, rgb: '13,148,136', accent: '#0d9488', soft: '#2dd4bf', binaural: 6,
     name: L('Thở bụng cơ hoành', 'Diaphragmatic breathing'),
     band: L('Nền tảng · thở đúng', 'Foundation · breathe right'), ratio: '4 : 2 : 6',
-    src: L('Số 117 · 068', 'Ep. 117 · 068'),
+    src: L('Số 011 · 117', 'Ep. 011 · 117'),
     variants: [
       { id: 'A', label: L('4 – 2 – 6', '4 – 2 – 6'), sub: L('Nín ngắn', 'Short hold'), phases: [ph('inhale', 4, P.inBelly, H.hand), ph('hold', 2, P.hold, H.holdSoft), ph('exhale', 6, P.outBelly, H.handDown)] },
       { id: 'B', label: L('4 – 0 – 6', '4 – 0 – 6'), sub: L('Không nín – an toàn nhất', 'No hold – safest'), phases: [ph('inhale', 4, P.inBelly, H.hand), ph('exhale', 6, P.outBelly, H.handDown)] },
@@ -171,8 +173,8 @@ window.MODES = [
       L('Nguyên tắc BS. Phúc nhắc nhiều lần: "hít vào bụng phồng, thở ra bụng hóp". Nhiều người – nhất là phụ nữ – quen thở ngực nhanh và nông; hãy tập lại như hơi thở tự nhiên của trẻ sơ sinh.', 'Dr. Phúc\'s rule, repeated often: "belly out on the in-breath, belly in on the out-breath". Many people – especially women – habitually breathe fast and shallow with the chest; relearn the natural breath of a newborn.'),
       L('Phương án B không nín thở – hợp khi mang thai, có bệnh tim phổi, người lớn tuổi. Phương án C thở ra chúm môi như huýt sáo, dài gấp đôi hít vào – dành cho người phế quản yếu, hay hụt hơi.', 'Option B has no hold – for pregnancy, heart or lung conditions and older adults. Option C exhales through pursed lips, twice as long as the inhale – for people with weak airways or breathlessness.')
     ],
-    when: L('Bước đầu tiên trước mọi bài thở khác; khi hồi hộp, sau gắng sức, trước khi ngủ. Ở số 135, thở chúm môi kết hợp thở cơ hoành nhịp 1:2 được gợi ý cho người tổn thương phế quản, sau đó nâng dần lên thở ba thì và 4-7-8.',
-            'The first step before any other exercise; when nervous, after exertion, before sleep. In episode 135 pursed-lip diaphragmatic breathing at 1:2 is suggested for damaged airways, then gradually progressing to three-phase and 4-7-8 breathing.'),
+    when: L('Bước đầu tiên trước mọi bài thở khác; khi hồi hộp, sau gắng sức, trước khi ngủ. Ở số 135 (thư của một bác mắc bệnh phổi tắc nghẽn mạn), BS. Phúc gợi ý thở chúm môi kết hợp thở cơ hoành nhịp 1:2 cho người tổn thương phế quản, thêm thở ba thì 1:1:1 mỗi ngày và 4-7-8 khi khó ngủ – vẫn dùng thuốc hít theo chỉ định, không tự nín thở lâu khi bệnh nặng.',
+            'The first step before any other exercise; when nervous, after exertion, before sleep. In episode 135 (a letter from an older listener with COPD) Dr. Phúc suggests pursed-lip diaphragmatic breathing at 1:2 for damaged airways, plus even 1:1:1 breathing daily and 4-7-8 on sleepless nights – keep using prescribed inhalers, and no long holds when the disease is severe.'),
     ev: [
       [L('Số 117: cơ hoành là "pít-tông" chính của phổi; thở nhanh, nông thì phần lớn khí nằm lại ở "khoảng chết" (mũi, họng, khí quản) – cùng 6 lít khí mỗi phút, thở 10 lần/phút đưa xuống phế nang nhiều hơn hẳn thở 30 lần. Thở cơ hoành chậm giúp giảm nhịp thở và cảm giác căng thẳng; thì thở ra dài hơn hít vào dễ chịu và an toàn với đa số người.', 'Ep. 117: the diaphragm is the lungs\' main "piston"; fast, shallow breaths mostly stay in the "dead space" (nose, throat, windpipe) – with the same 6 litres a minute, 10 breaths reach the air sacs far better than 30. Slow diaphragmatic breathing lowers breathing rate and perceived stress; an exhale longer than the inhale is comfortable and safe for most people.'), 'y'],
       [L('Thở chúm môi giúp người bệnh phổi tắc nghẽn mạn (COPD) bớt khó thở và được khuyến cáo trong phục hồi chức năng hô hấp.', 'Pursed-lip breathing eases breathlessness in COPD and is recommended in pulmonary rehabilitation.'), 'y'],
@@ -181,8 +183,8 @@ window.MODES = [
       [L('Không chữa được ngáy hay ngưng thở khi ngủ – người ngáy to, ngừng thở khi ngủ cần đi khám.', 'It does not treat snoring or sleep apnoea – loud snoring or pauses in breathing at night need a doctor.'), 'y']
     ],
     tags: [L('Cơ hoành', 'Diaphragm'), L('Hơi thở trẻ sơ sinh', 'Newborn breath'), L('Chúm môi', 'Pursed lips'), L('An toàn', 'Gentle')],
-    source: L('BS. Trần Văn Phúc – số 011 "Ngủ ngáy: cẩn thận gây tai nạn!" (cơ liên sườn và cơ hoành, nguyên tắc thở bụng), số 068 "Giảm béo phần 4" (thở cơ hoành để thu nạp oxy), số 117 và 121 (thở 3D – hơi thở trẻ sơ sinh), số 134 và 135 (ứng dụng cho trào ngược, tổn thương phế quản). Nhịp 4-2-6 / 4-0-6 / 3-0-6 do người biên soạn đặt theo các nguyên tắc này.',
-                  'Dr. Trần Văn Phúc – ep. 011 on snoring (intercostal muscles vs diaphragm, belly-breathing rule), ep. 068 on fat loss (diaphragmatic breathing for oxygen), eps. 117 & 121 (3D / newborn breath), eps. 134 & 135 (reflux and airway damage). The 4-2-6 / 4-0-6 / 3-0-6 paces were set by the editor from these principles.'), link: '',
+    source: L('BS. Trần Văn Phúc – số 011 "Ngủ ngáy: cẩn thận gây tai nạn!" (25/05/2024, mốc 1:16:26: cơ liên sườn và cơ hoành, "hít vào bụng phồng, thở ra bụng hóp", thở bằng mũi, ba thì bằng nhau tuỳ sức), số 068 "Giảm béo phần 4" (thở cơ hoành để thu nạp oxy), số 117 và 121 (thở 3D – hơi thở trẻ sơ sinh), số 134 và 135 (ứng dụng cho trào ngược; số 135 mốc 2:54:02: thở chúm môi 1:2 cho người bệnh phổi tắc nghẽn mạn). Nhịp 4-2-6 / 4-0-6 / 3-0-6 do người biên soạn đặt theo các nguyên tắc này.',
+                  'Dr. Trần Văn Phúc – ep. 011 on snoring (intercostal muscles vs diaphragm, belly-breathing rule), ep. 068 on fat loss (diaphragmatic breathing for oxygen), eps. 117 & 121 (3D / newborn breath), eps. 134 & 135 (reflux and airway damage). The 4-2-6 / 4-0-6 / 3-0-6 paces were set by the editor from these principles.'), link: YT.e011,
     caution: L('Nếu bạn mang thai hoặc có bệnh tim, phổi: chọn phương án B (không nín) hoặc C (chúm môi).', 'Pregnant, or living with a heart or lung condition? Choose option B (no hold) or C (pursed lips).')
   }
 ];
@@ -194,7 +196,7 @@ window.BRAKE = {
            'Dr. Phúc likens a stressed brain to a car rolling downhill: don\'t brake by forcing yourself to "think of nothing" – step down gradually with your breath.'),
   head: [L('Nấc', 'Level'), L('Nhịp', 'Pace'), L('Dùng khi', 'When')],
   rows: [
-    [L('Nền: thở bụng (số 117)', 'Base: belly (ep. 117)'), '4-0-6', L('Học thở đúng trước tiên', 'Learn to breathe right first')],
+    [L('Nền: thở bụng (số 011, 117)', 'Base: belly (eps. 011, 117)'), '4-0-6', L('Học thở đúng trước tiên', 'Learn to breathe right first')],
     [L('1-1-1 (số 117)', '1-1-1 (ep. 117)'), '4-4-4', L('Căng thẳng ban ngày, trước khi học, làm bài', 'Daytime stress, before study or exams')],
     [L('1-1-2 (số 120)', '1-1-2 (ep. 120)'), '4-4-8', L('Bực bội, cãi vã', 'Irritation, arguments')],
     [L('1-4-2 (số 120)', '1-4-2 (ep. 120)'), '4-16-8', L('Thư giãn sâu – người đã quen', 'Deep relaxation – experienced')],

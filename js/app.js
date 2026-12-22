@@ -333,7 +333,7 @@
     toast(t('copied') + ': ' + v);
   }
 
-  /* ================= giới thiệu & ủng hộ ================= */
+  /* ================= giới thiệu & chia sẻ ================= */
   function openAbout(scrollTo) {
     const A = ABOUT, y = new Date().getFullYear();
     const appsHtml = APP.apps.map(a => `<a class="btn line sm" href="${a.url}" target="_blank" rel="noopener">${esc(tr(a))}</a>`).join('');
@@ -342,17 +342,7 @@
       <div class="about-hero"><img src="img/logo.svg" alt="BreathSync"><b>BreathSync</b><span class="src">${esc(tr(A.tagline))} · ${esc(tr(A.version))} ${APP.version}</span></div>
       <div class="card"><p class="label">${esc(tr(A.appTitle))}</p><p class="hint">${esc(tr(A.app))}</p><div class="btn-row" style="justify-content:flex-start;margin-top:10px"><button class="btn sm" type="button" data-guide>${esc(t('open_guide_about'))}</button></div></div>
       <div class="card"><p class="label">${esc(tr(A.devTitle))}</p><div class="row" style="align-items:flex-start"><span class="avatar">D</span><p class="hint">${tr(A.dev)}</p></div></div>
-      <div class="card center" id="coffee"><p class="label">${esc(tr(A.coffeeTitle))}</p><p class="hint">${esc(tr(A.coffee))}</p>
-        <img class="qr" src="img/qr_ung_ho.png" alt="VietQR ${APP.bank.bank} ${APP.bank.acc}" width="230">
-        <p class="hint"><b>${APP.bank.name}</b><br>${APP.bank.bank} · <b class="mono">${APP.bank.acc}</b></p>
-        <div class="btn-row" style="margin-top:8px"><button class="btn sm" type="button" data-copy="${APP.bank.acc}">📋 ${esc(tr(A.copyAcc))}</button></div>
-        <p class="src" style="margin-top:8px">${esc(tr(A.qrHelp))}</p>
-        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
-        <p class="label">${esc(tr(A.paypalTitle))}</p><p class="hint">${esc(tr(A.paypal))}</p>
-        <p class="hint mono" style="margin-top:6px"><b>${APP.paypal.email}</b></p>
-        <div class="btn-row" style="margin-top:8px"><a class="btn sm" href="${APP.paypal.me || 'https://www.paypal.com/myaccount/transfer/homepage/pay'}" target="_blank" rel="noopener">🅿️ ${esc(tr(A.openPaypal))}</a><button class="btn line sm" type="button" data-copy="${APP.paypal.email}">📋 ${esc(tr(A.copyPaypal))}</button></div>
-      </div>
-      <div class="card"><p class="label">${esc(tr(A.shareTitle))}</p><p class="hint mono"><b>${APP.url}</b></p>
+      <div class="card" id="chia-se"><p class="label">${esc(tr(A.shareTitle))}</p><p class="hint">${esc(tr(A.shareText))}</p><p class="hint mono" style="margin-top:6px"><b>${APP.url}</b></p>
         <div class="btn-row" style="justify-content:flex-start;margin-top:8px"><button class="btn sm" type="button" data-share>📤 ${esc(tr(A.share))}</button><button class="btn line sm" type="button" data-copy="${APP.url}">📋 ${esc(tr(A.copyLink))}</button><a class="btn line sm" href="${APP.repo}" target="_blank" rel="noopener">${esc(tr(A.github))}</a></div></div>
       <div class="card"><p class="label">${esc(tr(A.moreTitle))}</p><div class="btn-row" style="justify-content:flex-start"><a class="btn sm" href="${APP.site}" target="_blank" rel="noopener">hlvsuckhoe.com</a>${appsHtml}</div></div>
       <div class="card"><p class="label">${esc(tr(A.contactTitle))}</p><p class="hint">${esc(tr(A.contact))} <b>${APP.email}</b></p>

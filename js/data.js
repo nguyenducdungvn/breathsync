@@ -5,12 +5,10 @@
    'y' = y văn xác nhận · 'p' = quan điểm của BS. Phúc · 'd' = đang tranh luận / chưa chứng minh.
    Sửa nội dung: chỉ sửa tệp này (giữ đủ cả vi và en). */
 window.APP = {
-  version: '2.2.1',
+  version: '2.2.2',
   url: 'https://tho.hlvsuckhoe.com/',
   repo: 'https://github.com/nguyenducdungvn/breathsync',
   email: 'nddzungx@gmail.com',
-  bank: { name: 'NGUYEN DUC DUNG', bank: 'SHB', acc: '0983041223' },
-  paypal: { email: 'ndd.phateco@gmail.com', me: '' }, // me: dán link paypal.me/... nếu có
   site: 'https://hlvsuckhoe.com/',
   apps: [
     { vi: 'HLV Sức Khỏe – huấn luyện viên sức khoẻ cá nhân', en: 'HLV Sức Khỏe – personal health coach', url: 'https://app.hlvsuckhoe.com/' },
@@ -235,15 +233,8 @@ window.ABOUT = {
   devTitle: L('Người phát triển', 'The developer'),
   dev: L('Xin chào, mình là <b>Nguyễn Đức Dũng</b>. Mình yêu khoa học, thích du lịch, gần gũi thiên nhiên và mê âm nhạc. Mình dành nhiều thời gian tìm hiểu về sức khoẻ cùng nhiều lĩnh vực khác, rồi ghi chép, làm ứng dụng và viết bài hát để chia sẻ lại với mọi người trên <a href="https://hlvsuckhoe.com/" target="_blank" rel="noopener">hlvsuckhoe.com</a>.',
          'Hi, I\'m <b>Nguyễn Đức Dũng</b>. I love science, travel, nature and music. I spend a lot of time learning about health and many other fields, then write notes, build apps and compose songs to share with everyone at <a href="https://hlvsuckhoe.com/" target="_blank" rel="noopener">hlvsuckhoe.com</a>.'),
-  coffeeTitle: L('☕ Mời Dũng một ly cà phê', '☕ Buy Dũng a coffee'),
-  coffee: L('Nếu bạn thấy ứng dụng và các thông tin ở đây hữu ích, hãy mời người phát triển một ly cà phê. Mỗi ly cà phê là động lực để mình tiếp tục duy trì và phát triển trang. Ủng hộ là hoàn toàn tự nguyện – ứng dụng vẫn miễn phí đầy đủ.',
-            'If you find this app and the information here useful, you can buy the developer a coffee. Every cup helps keep the site running and growing. Support is entirely voluntary – the app stays fully free.'),
-  qrHelp: L('Mở ứng dụng ngân hàng → Quét QR (hoặc chụp màn hình rồi chọn ảnh QR).', 'Open your banking app → Scan QR (or screenshot and pick the image).'),
-  copyAcc: L('Chép số tài khoản', 'Copy account no.'),
-  paypalTitle: L('🌏 Ở nước ngoài? Ủng hộ qua PayPal', '🌏 Abroad? Support via PayPal'),
-  paypal: L('Mở PayPal → Gửi tiền → nhập email dưới đây → chọn số tiền và đơn vị tiền tệ.', 'Open PayPal → Send → enter the email below → choose amount and currency.'),
-  openPaypal: L('Mở PayPal', 'Open PayPal'), copyPaypal: L('Chép email PayPal', 'Copy PayPal email'),
-  shareTitle: L('🔗 Chia sẻ ứng dụng', '🔗 Share the app'),
+  shareTitle: L('🔗 Chia sẻ cho một người bạn quan tâm', '🔗 Share with a friend who would like it'),
+  shareText: L('Ứng dụng miễn phí. Nếu bạn thấy hữu ích, hãy gửi cho một người bạn đang muốn ngủ ngon hơn, bớt căng thẳng hay tập thở.', 'The app is free. If you find it useful, send it to a friend who wants better sleep, less stress or a breathing practice.'),
   share: L('Chia sẻ', 'Share'), copyLink: L('Chép link', 'Copy link'), github: L('Mã nguồn GitHub', 'GitHub source'),
   moreTitle: L('🌿 Cùng hệ sinh thái hlvsuckhoe.com', '🌿 Also from hlvsuckhoe.com'),
   contactTitle: L('✉️ Góp ý, báo lỗi', '✉️ Feedback & bugs'),
@@ -310,7 +301,7 @@ window.GUIDE = {
     ]},
     { h: L('🎛️ Các nút', '🎛️ Buttons'), list: [
       L('<b>■</b> (trái, dưới): kết thúc buổi tập. <b>Bắt đầu / Tạm dừng / Tiếp tục</b> (giữa). <b>🔊</b> (phải): bật – tắt toàn bộ âm thanh.', '<b>■</b> (bottom left): end the session. <b>Start / Pause / Resume</b> (centre). <b>🔊</b> (right): sound on/off.'),
-      L('<b>EN / VI</b> (trên cùng): đổi ngôn ngữ. <b>?</b>: mở hướng dẫn này. <b>☕</b>: giới thiệu, ủng hộ, miễn trừ trách nhiệm.', '<b>EN / VI</b> (top): switch language. <b>?</b>: open this guide. <b>☕</b>: about, support and disclaimer.'),
+      L('<b>EN / VI</b> (trên cùng): đổi ngôn ngữ. <b>?</b>: mở hướng dẫn này. <b>Biểu tượng chữ i</b>: giới thiệu, chia sẻ, miễn trừ trách nhiệm.', '<b>EN / VI</b> (top): switch language. <b>?</b>: open this guide. <b>The i icon</b>: about, sharing and disclaimer.'),
       L('Các mục mở rộng bên dưới: <b>Cách tập & cơ sở khoa học</b> của kỹ thuật đang chọn; <b>Bộ phanh & lộ trình 12 tuần</b>; <b>Nhịp riêng</b> (đo hoặc nhập thời gian hít vào của bạn, app tự giữ tỉ lệ); <b>Âm thanh</b> (sóng biển, nền ấm, chuông bát, giọng đọc, rung, âm lượng); <b>Đo nhịp thở tự nhiên</b>; <b>An toàn</b>.', 'Expandable sections below: <b>How to & the science</b> for the selected technique; <b>Brake & 12-week plan</b>; <b>Your own pace</b> (measure or type your inhale, the app keeps the ratio); <b>Sound</b> (ocean, warm pad, bowl, voice, vibration, volume); <b>Natural breathing rate</b>; <b>Safety</b>.')
     ]},
     { h: L('🤔 Nên chọn kỹ thuật nào?', '🤔 Which technique?'), table: [

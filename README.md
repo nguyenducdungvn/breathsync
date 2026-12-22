@@ -24,18 +24,18 @@ Mỗi nhận định khoa học được gắn nhãn **Y văn / Quan điểm BS.
 - **Nhịp cá nhân hoá**: đo hoặc nhập thời gian hít vào, app tự giữ tỉ lệ.
 - **Đo nhịp thở tự nhiên** (nhịp/phút) bằng cách chạm.
 - Lộ trình 12 tuần, khung an toàn, lịch sử – chuỗi ngày tập.
-- Mục **Giới thiệu & mời cà phê** (VietQR, PayPal), miễn trừ trách nhiệm, đồng ý lần đầu.
+- Mục **Giới thiệu & chia sẻ** cho một người bạn quan tâm, miễn trừ trách nhiệm, đồng ý lần đầu.
 
 ## Cấu trúc
 | Tệp | Vai trò |
 |---|---|
 | `index.html` | Khung trang + toàn bộ CSS |
 | `js/i18n.js` | Chuỗi giao diện Việt / Anh |
-| `js/data.js` | Nội dung: kỹ thuật, bộ phanh, an toàn, giới thiệu, ngân hàng/PayPal |
+| `js/data.js` | Nội dung: kỹ thuật, bộ phanh, an toàn, giới thiệu, lời mời chia sẻ |
 | `js/audio.js` | Âm thanh tự tổng hợp (Web Audio): sóng biển, nền ấm, chuông bát, nhịp đôi tai, giọng đọc |
 | `js/app.js` | Giao diện, bộ máy phiên thở, lưu cài đặt |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Chạy offline, cài như app |
-| `img/logo.svg`, `img/qr_ung_ho.png` | Logo, mã VietQR |
+| `img/logo.svg` | Logo |
 | `CNAME` | Tên miền `tho.hlvsuckhoe.com` – **không xoá** |
 | `docs/` | Hướng dẫn cập nhật & bàn giao kinh nghiệm |
 
@@ -44,10 +44,11 @@ Không cần build – tải đè tệp lên GitHub là xong. Xem **[docs/HUONG_
 ## Miễn trừ trách nhiệm
 Ứng dụng cung cấp hướng dẫn giáo dục sức khoẻ chung, **không thay thế** tư vấn, chẩn đoán hay điều trị của bác sĩ. Tập thở chỉ hỗ trợ – **không tự ngừng thuốc**. Người bệnh tim mạch, huyết áp, bệnh phổi, thai phụ, người có rối loạn hoảng sợ hãy hỏi bác sĩ và chọn kỹ thuật không nín thở. Nội dung bài giảng tham khảo thuộc về BS. Trần Văn Phúc; bác sĩ không biên soạn, không duyệt ứng dụng.
 
-## Ủng hộ
-Thấy hữu ích? Mời người phát triển một ly cà phê: VietQR – SHB · 0983041223 · NGUYEN DUC DUNG · PayPal: ndd.phateco@gmail.com
+## Chia sẻ
+Thấy hữu ích? Hãy gửi https://tho.hlvsuckhoe.com/ cho một người bạn quan tâm.
 
 ## Phiên bản
+- **2.2.2** (22/12/2026): bỏ phần mời cà phê và thông tin tài khoản, thay bằng lời mời chia sẻ ứng dụng cho một người bạn quan tâm.
 - **2.2.1** (08/12/2026): rà toàn bộ màn hình VI/EN, không còn chỗ lộ mã; kiểm tra cài đặt PWA (Chrome báo đủ điều kiện cài, chạy được khi mất mạng); thêm thẻ `mobile-web-app-capable`; service worker chạy cả trên localhost để thử.
 - **2.2.0** (08/12/2026): rà soát lại theo bộ tri thức BS. Phúc (bản 2.2.0, các số 011, 117, 120, 121, 134, 135 – đã đối chiếu lời chép gốc số 011 mốc 1:16:26 và 135 mốc 2:54:02): thêm phương án **không nín** cho thở 3D (5-0-5, số 117 dặn bỏ thì nín nếu khó chịu) và cho 4-7-8 (4-0-8); thời lượng **4 vòng** (4 chu kỳ trước khi ngủ, số 121); thêm "động kinh" vào cảnh báo nín lâu (số 120); tên sóng não chuyển thành nhãn phụ trong ngoặc kép (cách gọi của bác sĩ, chưa được chứng minh); kỹ thuật 03 đổi tên "Thở ra dài 1-1-2 · 1-4-2"; ghi đúng việc đếm lượt xem ẩn danh; liên kết thẳng `?kt=<id>&v=<A|B|C>` (ví dụ `?kt=delta`); bấm Bắt đầu trước khi đồng ý thì đồng ý xong tự chạy; số chu kỳ hiện đúng khi kết thúc.
 - **2.1.1** (22/11/2026): hướng dẫn **cài lên điện thoại** chi tiết (iPhone, Android, Samsung, máy tính, mở từ Zalo/Facebook), nút "Cài ngay" khi trình duyệt cho phép, mở thẳng bằng `tho.hlvsuckhoe.com/#cai-dat`; thêm liên kết Tôi & Gia Đình. Tệp mới `js/install-guide.js` (dùng chung cho các ứng dụng).

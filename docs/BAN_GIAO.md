@@ -14,7 +14,7 @@ Ngày 22/11/2026 · Người phát triển: Nguyễn Đức Dũng (nddzungx@gmai
 DNS Cloudflare: thêm `CNAME tho → nddzungx.github.io` (DNS only, mây xám).
 
 ### Nguyên tắc cố định của anh Dũng cho mọi ứng dụng
-**Ứng dụng nào cũng phải có, ngay trong app:** (1) phần **Giới thiệu** – ứng dụng là gì, ý nghĩa, tác dụng có thể mong đợi (nói trung thực, không hứa chữa bệnh); (2) phần **Hướng dẫn sử dụng** cho người chưa quen – các bước dùng nhanh, đọc màn hình, từng nút, chọn chức năng nào cho nhu cầu nào, cách cài lên điện thoại, mẹo, câu hỏi thường gặp; (3) **Mời cà phê** (VietQR + PayPal); (4) **Miễn trừ trách nhiệm**. Đặt lối vào dễ thấy: nút **?** trên đầu trang, thẻ "Lần đầu dùng" khi mới mở, liên kết ở chân trang và trong mục Giới thiệu. Song ngữ nếu app có tiếng Anh.
+**Ứng dụng nào cũng phải có, ngay trong app:** (1) phần **Giới thiệu** – ứng dụng là gì, ý nghĩa, tác dụng có thể mong đợi (nói trung thực, không hứa chữa bệnh); (2) phần **Hướng dẫn sử dụng** cho người chưa quen – các bước dùng nhanh, đọc màn hình, từng nút, chọn chức năng nào cho nhu cầu nào, cách cài lên điện thoại, mẹo, câu hỏi thường gặp; (3) **Lời mời chia sẻ** cho một người bạn quan tâm (từ 22/12/2026 không mời cà phê, không để số tài khoản); (4) **Miễn trừ trách nhiệm**. Đặt lối vào dễ thấy: nút **?** trên đầu trang, thẻ "Lần đầu dùng" khi mới mở, liên kết ở chân trang và trong mục Giới thiệu. Song ngữ nếu app có tiếng Anh.
 
 ### Đợt 2 (2.1.0) – đối chiếu kho D:\Bs Phuc
 - Đã đọc trực tiếp kho: thở bụng/cơ hoành có ở số **011** (cơ liên sườn – cơ hoành, "hít vào bụng phồng, thở ra bụng hóp"), **068** (thở cơ hoành để thu nạp oxy, mỡ ra ngoài dưới dạng CO₂), **117** và **121** (thở 3D – hơi thở trẻ sơ sinh), **134** (1-1-2 cho trào ngược – phần nhận xét đọc trên sóng), **135** (thở chúm môi kết hợp cơ hoành nhịp 1:2 cho tổn thương phế quản; lộ trình 1:2 → ba thì → 4-7-8).
@@ -29,11 +29,11 @@ DNS Cloudflare: thêm `CNAME tho → nddzungx.github.io` (DNS only, mây xám).
 - Giao diện điện thoại: **nút Bắt đầu chuyển từ cuối trang xuống thanh cố định ở đáy màn hình** (vùng ngón cái, luôn nhìn thấy, tôn trọng vùng an toàn iPhone), chạm vòng tròn cũng bắt đầu/tạm dừng; khi tập thì ẩn hết, chỉ còn vòng tròn – thời gian – chu kỳ (chế độ tập trung); giữ màn hình sáng (Wake Lock).
 - Âm thanh mới, tự tổng hợp: nền **sóng biển** dâng khi hít vào, rút khi thở ra; **nền ấm** (hợp âm Rê treo) mở – khép theo hơi thở; **chuông bát hát** (cao khi hít, mõ gỗ khi nín, trầm khi thở ra), ba tiếng chuông kết thúc; nhịp đôi tai tuỳ chọn; giọng đọc hướng dẫn của máy; thanh âm lượng; nút nghe thử.
 - Nội dung cập nhật theo chuỗi bài của BS. Phúc trong kho (số 117, 120, 121) và phần Góp ý/đối chiếu y văn: bỏ các khẳng định quá mức (bản cũ ghi "tái tạo ADN", "diệt khuẩn", "chống ngưng thở khi ngủ", "đảm bảo hạ huyết áp"…), mỗi nhận định gắn nhãn **Y văn / Quan điểm BS. Phúc / Đang tranh luận**; thêm phương án **5-5-5** (đúng cách BS. Phúc đếm ở số 117), **4-4-8** cho 4-7-8, các phương án **không nín** (4-0-6, 4-0-8); bộ phanh hơi thở + lộ trình 12 tuần; khung an toàn 10 điểm; màn hình đồng ý miễn trừ lần đầu.
-- Mục **Giới thiệu & mời cà phê** giống app HLV (VietQR, chép số TK, PayPal), chia sẻ, liên hệ, miễn trừ 7 điều, bản quyền.
+- Mục **Giới thiệu & chia sẻ** giống app HLV (mời gửi ứng dụng cho một người bạn quan tâm), liên hệ, miễn trừ 7 điều, bản quyền.
 - Giữ và cải tiến: nhịp cá nhân hoá (đo/nhập hít vào), đo nhịp thở tự nhiên (bỏ lần bấm < 1,2 s hoặc > 60 s), chuỗi ngày tập, thời lượng 1–15 phút/∞ (luôn kết thúc trọn chu kỳ).
 - PWA: manifest, service worker, biểu tượng 32/180/192/512/maskable.
 
-**Trang chủ:** bỏ dải "Bản nháp"; thêm mục **Giới thiệu** (Nguyễn Đức Dũng) + **Mời Dũng một ly cà phê** (`#ung-ho`); khung **đặt bài hát riêng** trong Âm nhạc; BreathSync ở mục Thở & thiền, khối ứng dụng, menu, chân trang; thêm câu miễn trừ về bài giảng BS. Phúc ở chân trang.
+**Trang chủ:** bỏ dải "Bản nháp"; thêm mục **Giới thiệu** (Nguyễn Đức Dũng); khung **đặt bài hát riêng** trong Âm nhạc; BreathSync ở mục Thở & thiền, khối ứng dụng, menu, chân trang; thêm câu miễn trừ về bài giảng BS. Phúc ở chân trang.
 
 ## 2. Kiến trúc BreathSync
 
@@ -56,7 +56,7 @@ sw.js        cache-first; đổi CACHE mỗi lần phát hành
 **Thiết kế cho điện thoại**
 1. Nút hành động chính không bao giờ đặt cuối trang dài. Thanh cố định đáy + `env(safe-area-inset-bottom)` + chừa `padding-bottom` cho nội dung là mẫu nên dùng cho mọi app sau.
 2. Khi người dùng đang làm việc chính (thở, đếm giờ), ẩn hết phần cài đặt bằng một lớp trên `body` (`body.running .setup{display:none!important}`). Lưu ý: phần tử có `style="display:flex"` viết sẵn sẽ thắng CSS thường → phải dùng `!important` (lỗi này đã gặp khi kiểm tra).
-3. Đầu trang hẹp (390 px): logo + tên + phụ đề + VI/EN + nút ☕ là tối đa. Viên "chuỗi ngày" phải ẩn dưới 480 px, thông tin đó chuyển xuống dòng thống kê.
+3. Đầu trang hẹp (390 px): logo + tên + phụ đề + VI/EN + nút giới thiệu là tối đa. Viên "chuỗi ngày" phải ẩn dưới 480 px, thông tin đó chuyển xuống dòng thống kê.
 4. Các phần ít dùng (cơ sở khoa học, âm thanh, đo nhịp, an toàn) cho vào `<details>` – không cần JavaScript, đọc được cả bằng trình đọc màn hình.
 
 **Âm thanh trên web**
@@ -88,7 +88,6 @@ sw.js        cache-first; đổi CACHE mỗi lần phát hành
 5. Liên kết 2 chiều với app HLV Sức Khỏe (ghi phút tập thở vào báo cáo tuần của HLV) – có thể dùng chung `localStorage` nếu cùng tên miền gốc thì không được (khác tên miền phụ) → cần xuất/nhập tệp hoặc gộp vào cùng một app.
 6. Trang chủ: viết 6 bài đầu tiên (đã có danh sách), bài "Thở 4-7-8 trước khi ngủ" nên link sang BreathSync; cân nhắc Astro/Hugo khi > 10 bài.
 7. Bản tiếng Anh cho trang chủ (hiện chỉ app có).
-8. Nếu có PayPal.Me: điền vào `APP.paypal.me` trong `js/data.js` và nút PayPal trên trang chủ.
 
 ## 5. Danh sách kiểm tra mỗi lần phát hành
 - [ ] Đổi `CACHE` trong `sw.js` và `version` trong `js/data.js`

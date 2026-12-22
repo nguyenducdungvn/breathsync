@@ -45,11 +45,11 @@ Giải nén cả hai ra máy tính trước.
 2. Kéo vào **từ thư mục `hlvsuckhoe-web` đã giải nén**:
    - `index.html` (thay bản cũ)
    - `README.md` (thay bản cũ)
-   - thư mục `img` (GitHub sẽ thêm 2 tệp mới `img/logo-breathsync.svg`, `img/qr_ung_ho.png` và ghi đè các tệp trùng tên – nội dung giống hệt, không sao).
+   - thư mục `img` (GitHub sẽ thêm tệp mới `img/logo-breathsync.svg` và ghi đè các tệp trùng tên – nội dung giống hệt, không sao).
 3. Commit: `Trang chủ 1.1.0 – Giới thiệu, ủng hộ, BreathSync` → **Commit changes**.
 4. Đợi 1–2 phút, mở https://hlvsuckhoe.com và bấm tải lại (điện thoại: kéo xuống để tải lại). Kiểm tra:
    - Không còn dải vàng "Bản nháp…".
-   - Menu có **Giới thiệu**; cuối trang có mục **Người làm ra trang này** + **Mời Dũng một ly cà phê** (mã QR hiện ra, bấm "Chép số tài khoản" thấy thông báo "Đã chép").
+   - Menu có **Giới thiệu**; cuối trang có mục **Người làm ra trang này** + lời mời chia sẻ cho một người bạn quan tâm.
    - Mục **Âm nhạc** có khung "Muốn có một bài hát viết riêng cho mình?".
    - Mục **Thở & thiền** và khối ứng dụng có **BreathSync**, nút mở đúng tho.hlvsuckhoe.com.
    - **KHÔNG** xoá tệp `CNAME` của repo này.
@@ -74,7 +74,6 @@ Sửa nhanh một chữ: mở tệp trên GitHub → biểu tượng bút chì �
 ### Những chỗ hay cần sửa
 | Muốn | Sửa ở đâu |
 |---|---|
-| Đổi số tài khoản / PayPal / thêm link paypal.me | `js/data.js` → `window.APP` (`bank`, `paypal.me`); thay ảnh `img/qr_ung_ho.png` nếu đổi tài khoản |
 | Sửa nội dung một kỹ thuật, thêm phương án nhịp | `js/data.js` → `window.MODES` |
 | Thêm kỹ thuật mới | chép một khối trong `MODES`, đổi `id`, `n`, màu `rgb/accent/soft`, nội dung vi + en |
 | Sửa chữ nút, nhãn | `js/i18n.js` (sửa cả `vi` và `en`) |

@@ -219,7 +219,6 @@ body.running .stage{min-height:calc(100dvh - var(--dock-h) - 120px);justify-cont
 .about-hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
 .about-hero img{width:84px;height:84px;border-radius:22px}
 .about-hero b{font:italic 560 24px var(--display)}
-.qr{width:min(230px,70%);border-radius:14px;background:#fff;padding:6px;display:block;margin:4px auto}
 .center{text-align:center}
 .mono{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -244,8 +243,8 @@ body.running .stage{min-height:calc(100dvh - var(--dock-h) - 120px);justify-cont
     <button class="icon-btn" id="guideBtn" type="button" data-i-aria="guide_open" aria-label="Hướng dẫn sử dụng">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 17.5h.01"/></svg>
     </button>
-    <button class="icon-btn" id="aboutBtn" type="button" data-i-aria="about_open" aria-label="Giới thiệu & ủng hộ">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>
+    <button class="icon-btn" id="aboutBtn" type="button" data-i-aria="about_open" aria-label="Giới thiệu & chia sẻ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
     </button>
   </header>
 
@@ -378,7 +377,7 @@ body.running .stage{min-height:calc(100dvh - var(--dock-h) - 120px);justify-cont
     </details>
 
     <p class="foot"><span data-i-html="foot_line">Thông tin giáo dục sức khoẻ chung, không thay thế bác sĩ. Không tự ngừng thuốc.</span><br>
-      <a href="https://hlvsuckhoe.com/">hlvsuckhoe.com</a> · <a href="#" id="footGuide" data-i="guide_open">Hướng dẫn sử dụng</a> · <a href="#" id="footAbout" data-i="about_short">Giới thiệu & ủng hộ</a> · v<span id="verText"></span></p>
+      <a href="https://hlvsuckhoe.com/">hlvsuckhoe.com</a> · <a href="#" id="footGuide" data-i="guide_open">Hướng dẫn sử dụng</a> · <a href="#" id="footAbout" data-i="about_short">Giới thiệu & chia sẻ</a> · v<span id="verText"></span></p>
   </div>
 </div>
 
@@ -396,7 +395,7 @@ body.running .stage{min-height:calc(100dvh - var(--dock-h) - 120px);justify-cont
   </div>
 </div>
 
-<!-- bảng giới thiệu & ủng hộ -->
+<!-- bảng giới thiệu & chia sẻ -->
 <div class="sheet" id="aboutSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
   <div class="sheet-in" id="aboutBody"></div>
 </div>
